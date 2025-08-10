@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Typing Speed Test</title>
+<style>
+body { font-family: Arial; text-align: center; padding: 20px; }
+textarea { width: 90%; height: 100px; }
+</style>
+</head>
+<body>
+<h1>Typing Speed Tester (30s)</h1>
+<p>Time left: <span id="time">30</span>s</p>
+<p>Words: <span id="words">0</span></p>
+<button id="startBtn">Start</button><br><br>
+<textarea id="text" disabled placeholder="Click Start to begin"></textarea>
+
+<script>
+let time = 30, timer, running = false;
+const timeEl = document.getElementById("time");
+const wordsEl = document.getElementById("words");
+const textArea = document.getElementById("text");
+
+function countWords(str){
+  return str.trim().split(/\s+/).filter(w=>w).length;
+}
+
+document.getElementById("startBtn").onclick = () => {
+  if(running) return;
+  running = true;
+  textArea.disabled = false;
+  textArea.value = "";
+  textArea.focus();
+  time = 30;
+  timer = setInterval(()=>{
+    time--;
+    timeEl.textContent = time;
+    wordsEl.textContent = countWords(textArea.value);
+    if(time <= 0){
+      clearInterval(timer);
+      textArea.disabled = true;
+      running = false;
+    }
+  },1000);
+};
+</script>
+</body>
+</html>
